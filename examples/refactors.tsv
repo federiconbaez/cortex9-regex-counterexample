@@ -1,0 +1,23 @@
+# Refactors reales de regex: VIEJA<TAB>NUEVA. `rxeq --pairs` sale con 2 si alguno cambió el lenguaje.
+# enteros
+[0-9]+	\d+
+# teléfono: se volvió opcional el guion
+\d{3}-\d{4}	\d{3}-?\d{4}
+# semver con prerelease
+\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?	\d+(\.\d+){2}(-[\w.-]+)?
+# octeto IPv4
+25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d	(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)
+# fecha ISO
+\d{4}-\d{2}-\d{2}	[0-9]{4}(-[0-9]{2}){2}
+# niveles de log
+DEBUG|INFO|WARN|ERROR	DEBUG|INFO|WARN(ING)?|ERROR
+# UUID
+[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}	[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}
+# color hex
+#([0-9a-fA-F]{3}){1,2}	#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?
+# slug
+[a-z0-9]+(-[a-z0-9]+)*	[a-z0-9-]+
+# email laxo: \s pasó a espacio
+[^@\s]+@[^@\s]+\.[a-z]{2,}	[^@ ]+@[^@ ]+\.[a-z]{2,}
+# ruta de API con versión
+/api/v[12]/users/\d+	/api/v(1|2)/users/[0-9]+

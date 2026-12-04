@@ -13,3 +13,6 @@ serde_json = "1"
 [dev-dependencies]
 regex = "1"
 
+[[bin]]
+name = "rxeq"
+path = "src/main.rs"
