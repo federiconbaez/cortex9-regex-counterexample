@@ -1,0 +1,15 @@
+[package]
+name = "regex-counterexample"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Prueba que dos regex aceptan lo mismo o devuelve el string más corto que las distingue (derivadas de Brzozowski)"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+regex = "1"
+
